@@ -1,0 +1,51 @@
+/*Estilos globales para la aplicación*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/*Estilos para el fondo de la aplicación*/
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url('./assets/calculator.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: relative;
+}
+/*Efecto de brillo animado para el fondo*/
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+/*Contenedor principal de React*/
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+/*Responsive para celulares*/
+@media (max-width: 768px) {
+  body {
+    align-items: center;
+    background-attachment: scroll;
+  }
+  #root {
+    align-items: center;
+  }
+}

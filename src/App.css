@@ -1,0 +1,357 @@
+APP.CSS
+/*Estilos generales para la aplicación*/
+.app {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+/*Estilos para el título*/
+.title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #111827;
+  letter-spacing: 1px;
+  text-shadow: 0 4px 14px rgba(255, 255, 255, 0.6);
+}
+/*Estilos para la calculadora*/
+.calculator {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 390px;
+  max-width: 90%;
+  margin: 0 auto;
+  padding: 28px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.22);
+  position: relative;
+  z-index: 10;
+}
+/*Estilos display*/
+.display {
+  grid-column: span 4;
+  min-height: 60px;
+  padding: 18px;
+  text-align: right;
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: #111827;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.25);
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+/*Estilos botones*/
+.button {
+  padding: 16px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+.button:hover {
+  background: rgba(255, 255, 255, 0.6);
+  transform: translateY(-2px);
+}
+.button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+.calculator .button:last-child {
+  grid-column: span 4;
+}
+.button-icon {
+  object-fit: contain;
+  pointer-events: none;
+}
+/*iconos personalizados para botones de Clear y Dividir*/
+.clear-icon {
+  width: 26px;
+  height: 26px;
+}
+.divide-icon {
+  width: 16px;
+  height: 16px;
+}
+
+
+/* Historial */
+.calculator {
+  overflow: hidden;
+}
+/* Botón pequeño para abrir historial */
+.history-toggle-btn {
+  position: absolute;
+  top: 36px;
+  left: 38px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 60;
+  transition: all 0.25s ease;
+}
+.history-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.65);
+  transform: translateY(-1px);
+}
+.history-toggle-btn img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* Panel que queda encima de los botones */
+.history-overlay {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 28px;
+  top: 150px;
+  z-index: 50;
+  padding: 22px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+}
+/* Contenido del historial */
+.history-content {
+  flex: 1;
+  overflow: hidden;
+}
+.empty-history {
+  font-size: 0.95rem;
+  color: #111827;
+  opacity: 0.75;
+}
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+.history-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+.history-item span {
+  font-size: 0.95rem;
+  color: #111827;
+  opacity: 0.75;
+}
+.history-item strong {
+  font-size: 1.4rem;
+  color: #111827;
+}
+
+/* Botón de basura */
+.trash-history-btn {
+  align-self: flex-end;
+  width: 42px;
+  height: 42px;
+  margin-top: 14px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.38);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.trash-history-btn:hover {
+  background: rgba(255, 255, 255, 0.7);
+  transform: translateY(-1px);
+}
+.trash-history-btn img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+
+/* Responsive para tablets y celulares */
+
+@media (max-width: 768px) {
+  .app {
+    padding: 20px;
+    justify-content: center;
+  }
+  .title {
+    font-size: 2rem;
+    margin-top: 20px;
+    margin-bottom: 18px;
+  }
+  .calculator {
+    width: 100%;
+    max-width: 420px;
+    padding: 22px;
+    gap: 10px;
+    border-radius: 20px;
+  }
+  .display {
+    min-height: 58px;
+    padding: 16px;
+    font-size: 1.6rem;
+  }
+  .button {
+    padding: 15px;
+    font-size: 1rem;
+    border-radius: 12px;
+  }
+  .history-toggle-btn {
+    top: 28px;
+    left: 28px;
+    width: 34px;
+    height: 34px;
+  }
+  .history-toggle-btn img {
+    width: 19px;
+    height: 19px;
+  }
+  .history-overlay {
+    top: 135px;
+    left: 22px;
+    right: 22px;
+    bottom: 22px;
+    padding: 18px;
+  }
+  .history-item strong {
+    font-size: 1.2rem;
+  }
+}
+@media (max-width: 480px) {
+  .app {
+    padding: 14px;
+  }
+  .title {
+    font-size: 1.8rem;
+    margin-top: 12px;
+    margin-bottom: 14px;
+  }
+  .calculator {
+    width: 100%;
+    max-width: 360px;
+    padding: 18px;
+    gap: 9px;
+    border-radius: 18px;
+  }
+  .display {
+    min-height: 54px;
+    padding: 14px;
+    font-size: 1.5rem;
+    border-radius: 12px;
+  }
+  .button {
+    padding: 13px;
+    font-size: 0.95rem;
+    border-radius: 11px;
+  }
+  .calculator .button:last-child {
+    grid-column: span 4;
+  }
+  .clear-icon {
+    width: 22px;
+    height: 22px;
+  }
+  .divide-icon {
+    width: 14px;
+    height: 14px;
+  }
+  .history-toggle-btn {
+    top: 22px;
+    left: 22px;
+    width: 32px;
+    height: 32px;
+  }
+  .history-toggle-btn img {
+    width: 18px;
+    height: 18px;
+  }
+  .history-overlay {
+    top: 125px;
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .history-item {
+    padding: 10px 12px;
+  }
+  .history-item span {
+    font-size: 0.85rem;
+  }
+  .history-item strong {
+    font-size: 1.1rem;
+  }
+  .trash-history-btn {
+    width: 38px;
+    height: 38px;
+  }
+  .trash-history-btn img {
+    width: 20px;
+    height: 20px;
+  }
+}
+@media (max-width: 360px) {
+  .calculator {
+    max-width: 320px;
+    padding: 15px;
+    gap: 8px;
+  }
+  .button {
+    padding: 11px;
+    font-size: 0.9rem;
+  }
+  .display {
+    min-height: 50px;
+    font-size: 1.4rem;
+  }
+  .title {
+    font-size: 1.6rem;
+  }
+  .history-overlay {
+    top: 115px;
+  }
+}
